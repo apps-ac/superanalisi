@@ -43,7 +43,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}#gr
 </style>
 <section class="band" id="v-ultima" hidden><h2 id="uh">Ultima estrazione</h2><div id="ures"></div>
 <div class="step"><button id="uprev">Precedente</button><button id="unext">Successiva</button></div>
-<h3>Dati</h3><p id="dstat"></p><div id="davv"></div><button id="agg" style="margin:10px 0 16px">Aggiorna ora</button>
+<h3>Dati</h3><p id="dstat"></p><div id="davv"></div><button id="agg" style="margin:10px 0 16px">Aggiorna app</button><p id="vmsg" class="m" aria-live="polite"></p>
 </section>
 <style>
 #grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:14px 0}
@@ -91,7 +91,7 @@ h3{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:22px 0 8px}.bs{display
 <p class="m">Il gioco è vietato ai minori e può causare dipendenza.</p><p class="m">Versione <span id="ver"></span></p><style>footer a{color:inherit}</style></footer>
 <script>
 {
-const VER='1.0.1',KEY='superanalisi-',$=i=>document.getElementById(i),T2='2016-02-02',nf=n=>n.toLocaleString('it-IT',{useGrouping:'always'});
+const VER='1.0.2',KEY='superanalisi-',$=i=>document.getElementById(i),T2='2016-02-02',nf=n=>n.toLocaleString('it-IT',{useGrouping:'always'});
 const LAB={1:'numeri',2:'coppie',3:'terzine',4:'quartine',5:'cinquine','5+1':'cinquine più Jolly',6:'sestine'};
 const S={da:T2,a:'',view:'ultima',nv:'classifica',sys:false,num:47,pair:null,q:{d:'',c:'',y:''},sel:[7,18,25,47,75,82],tab:'3',n:10,open:null,cat:null};let D=[],R=[],cache={},B=[],INFO=null,LAST='2026-12-31';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),eur=x=>x.toLocaleString('it-IT',{style:'currency',currency:'EUR',useGrouping:'always'});
@@ -212,7 +212,15 @@ const carica=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);ret
 async function aggiorna(){if(!WEB||cerco)return;cerco=true;dati();const base=`https://raw.githubusercontent.com/${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}/HEAD/`;
  try{const[t,i]=await Promise.all([carica(base+'dati.csv'),carica(base+'stato.json')]),b=leggi(t);INFO=JSON.parse(i);put('stato',INFO);const n=b.length-B.length;if(peso(b)>peso(B)){B=b;put('dati',t);rete=n>0?(n===1?'Aggiunto 1 concorso.':`Aggiunti ${n} concorsi.`):'Dati aggiornati.';cerco=false;unisci()}else rete='Sei già aggiornato.'}
  catch(e){rete=navigator.onLine===false?'Senza rete: uso gli ultimi dati salvati.':'Dati online non raggiungibili: uso gli ultimi salvati.'}cerco=false;dati()}
-$('agg').onclick=aggiorna;$('ver').textContent=VER;
+const FILE=['./','index.html','fonts.css','manifest.webmanifest','sw.js'];let nuova=null;
+const versione=async()=>{const r=await fetch('./',{cache:'reload'});if(!r.ok)throw Error(r.status);const v=(await r.text()).match(/VER='(\d+\.\d+\.\d+)'/)?.[1];if(!v)throw Error('versione');
+ const n=x=>x.split('.').reduce((a,b)=>a*1000+ +b,0);return n(v)>n(VER)?v:null};
+async function aggApp(){$('agg').disabled=true;$('vmsg').textContent='Controllo la versione…';let m;
+ try{nuova=await versione();if(nuova){$('vmsg').textContent=`Installo la versione ${nuova}…`;await Promise.all(FILE.map(f=>fetch(f,{cache:'reload'}).then(r=>{if(!r.ok)throw Error(f)})));
+   const g=await navigator.serviceWorker?.getRegistration();await g?.update().catch(()=>{});save();location.reload();return}
+  m=`App già aggiornata: versione ${VER}.`}catch(e){m='Versione non controllata: serve internet. Riprova tra poco.'}
+ await aggiorna();$('agg').disabled=false;$('vmsg').textContent=m}
+$('agg').onclick=aggApp;if(WEB)versione().then(v=>{nuova=v;if(v)$('vmsg').innerHTML=`<b>C'è la versione ${v}: tocca Aggiorna app.</b>`}).catch(()=>{});$('ver').textContent=VER;
 (async()=>{const c=[];try{c.push(leggi(await carica('dati.csv')))}catch(e){}try{const t=get('dati',null);if(t)c.push(leggi(t))}catch(e){}
  INFO=get('stato',null);if(!c.length){$('sub').textContent='Dati non caricati: riapri con internet.';return}B=c.sort((a,b)=>peso(b)-peso(a))[0];
  const go=d=>{if(d?.sel)Object.assign(S,d);unisci();aggiorna()};window.claude?.hot?.snapshot(snap);window.claude?.hot?.ready?window.claude.hot.ready(go):go(window.claude?.hot?.data)})();
