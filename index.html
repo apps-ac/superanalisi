@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Superanalisi</title>
+<meta name="claude:search" content="Superanalisi: storico delle estrazioni del SuperEnalotto dal 1997. Mostra ultima estrazione, sestine salvate e spesa, numeri, ambi, terni, quaterne e cinquine usciti più spesso, con quante volte su quanti concorsi, la scheda di ogni numero con i compagni più e meno frequenti, ricerca, mappa, ritardatari, curiosità, e i punti che una sestina o un sistema avrebbe fatto. Sfondo verde con numeri gialli. Statistiche lotteria, ritardi e frequenze.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#083d22"><link rel="stylesheet" href="fonts.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#0f6238;--ink:#fff;--mut:#cfe8d8;--red:#083d22;--line:#3f8a62;--soft:#0b4f2c;--ball:#ffd43b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding:24px max(16px,calc(50vw - 360px))}
+h1,h2{font:700 34px/1.05 "Barlow Condensed",Barlow,sans-serif;margin:0}h2{font-size:30px}
+p{margin:6px 0 0}small,.m{font-size:14px;color:var(--mut)}
+button{font:600 16px Barlow,sans-serif;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ball);color:#241312;font:700 18px "Barlow Condensed",sans-serif}
+.b.off{background:none;color:inherit;border:1px solid var(--line)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--red);color:#fff}header p{color:#fff}
+header .seg{margin-top:16px}header button{border-color:#ffffff80;padding:0 6px;line-height:1.15}
+header button[aria-pressed=true]{background:var(--ball);color:#241312;border-color:var(--ball)}
+</style>
+<header class="band"><h1>Superanalisi</h1><p id="sub">Carico i concorsi…</p>
+<div id="pbox"><div class="seg" id="per"><button id="p2016" data-p="2016-02-02">Da quando paga il 2</button><button id="p1997" data-p="1997">Dal 1997</button></div>
+<div class="yy"><label for="da">Da</label><select id="da"></select><label for="a">a</label><select id="a"></select></div></div></header>
+<style>
+.yy{display:flex;gap:8px;align-items:center;margin-top:8px}select,input{font:600 16px Barlow,sans-serif;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 10px;flex:1;width:100%}
+select:focus-visible,input:focus-visible{outline:3px solid var(--ball)}
+nav{position:fixed;inset:auto 0 0;z-index:2;background:var(--red);border-top:1px solid var(--line);padding:0 max(0px,calc(50vw - 360px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{border:0;border-radius:0;padding:8px 2px;font-size:14px;line-height:1.2;color:var(--mut)}nav svg{display:block;margin:0 auto 3px;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}nav button[aria-pressed=true]{color:var(--ball)}
+footer{padding-bottom:96px!important}#gr{padding-bottom:0}#gr button{padding:0 4px;font-size:15px}#gr button[aria-pressed=true]{background:var(--ball);color:#241312;border-color:var(--ball)}
+[hidden]{display:none!important}
+</style>
+<div class="band" id="gr" hidden><div class="seg"><button data-v="classifica">Classifica</button><button data-v="mappa">Mappa</button><button data-v="ritardi">Ritardi</button><button data-v="numero">Scheda</button></div></div>
+
+<style>
+.big{background:var(--soft);border-radius:12px;padding:16px;margin-top:14px}.big .bs{gap:6px;margin:10px 0}.big .bs .b{width:42px;height:42px;font-size:23px}.big .x{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
+.step{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}button:disabled{opacity:.4}
+.mia{border-top:1px solid var(--line);padding:12px 0}.mia .t{display:flex;justify-content:space-between;gap:10px;font-weight:600}.mia .t span:first-child{overflow-wrap:anywhere}.mia .bs{margin:8px 0}.mia .act{margin-top:4px}.mia.win .t span:last-child{background:var(--ball);color:#241312;border-radius:6px;padding:0 8px}
+details{border-top:1px solid var(--line)}summary{font-weight:600;padding:12px 0;cursor:pointer;min-height:44px}details>div{padding-bottom:16px}details label{display:block;font-size:14px;color:var(--mut);margin-bottom:8px}details button{margin-top:4px}
+textarea{width:100%;min-height:84px;font:14px/1.4 monospace;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}
+.avv{background:var(--ball);color:#241312;border-radius:8px;padding:10px 12px;margin-top:10px}.ok{font-weight:600}
+</style>
+<section class="band" id="v-ultima" hidden><h2 id="uh">Ultima estrazione</h2><div id="ures"></div>
+<div class="step"><button id="uprev">Precedente</button><button id="unext">Successiva</button></div>
+<h3>Le mie sestine</h3><div id="mie"></div>
+<h3>Dati</h3><p id="dstat"></p><div id="davv"></div><button id="agg" style="margin:10px 0 16px">Aggiorna ora</button>
+<details><summary>Inserisci un'estrazione a mano</summary><div><p class="m">Solo se l'aggiornamento automatico non arriva. Il dato ufficiale, quando arriva, sostituisce il tuo.</p>
+<label>Data<input type="date" id="md"></label><label>6 numeri, separati da spazio<input id="mn" inputmode="text" placeholder="5 12 28 41 56 66"></label><label>Jolly<input id="mj" inputmode="numeric" maxlength="2"></label>
+<button id="mok">Aggiungi estrazione</button><p id="mmsg" class="ok" aria-live="polite"></p></div></details>
+<details><summary>Backup delle mie sestine</summary><div><p class="m">Sestine ed estrazioni inserite a mano restano solo su questo dispositivo. Copia il codice e conservalo, oppure incollane uno per ripristinare.</p>
+<textarea id="bk" aria-label="Codice di backup" spellcheck="false"></textarea><button id="bcp">Crea e copia codice</button> <button id="bin">Ripristina codice</button><p id="bmsg" class="ok" aria-live="polite"></p></div></details></section>
+<style>
+#grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:14px 0}
+#grid button{padding:0;min-height:40px;font:600 18px "Barlow Condensed",sans-serif;border-color:var(--line);border-radius:6px}
+#grid button[aria-pressed=true]{background:var(--ball);color:#241312;border-color:var(--ball);border-radius:50%}
+.act{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.act span{margin-right:auto;font-weight:600}
+.res{margin-top:14px}.res>button,.row{display:grid;width:100%;align-items:center;gap:10px;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 0;text-align:left}
+.res>button{grid-template-columns:52px minmax(0,1fr) auto}.res b{font:700 28px/1 "Barlow Condensed",sans-serif}.res .n{text-align:right}.res .z{opacity:.6}.res>button{padding:10px}.res>button.up{background:var(--ball);color:#241312;border-radius:8px}.res .up small{color:inherit}
+.dt{background:var(--soft);padding:10px 12px;border-radius:8px;margin-bottom:10px;font-size:15px}.dt div{padding:3px 0}.dt u{text-decoration:none;font-weight:600;background:var(--ball);color:#241312;border-radius:4px;padding:0 4px}
+</style>
+<section class="band" id="v-sestina"><h2>I miei numeri</h2><div class="seg" id="mode" style="margin:14px 0 6px"><button data-m="0">Sestina</button><button data-m="1">Sistema 7-10</button></div><p class="m" id="hint">Tocca 6 numeri. Aperta con una sestina d'esempio.</p>
+<div id="grid"></div>
+<div class="act"><span id="cnt"></span><button id="rnd">A caso</button><button id="clr">Cancella</button></div>
+<div id="sbox" style="display:flex;gap:8px;margin-top:10px"><input id="snome" maxlength="24" placeholder="Nome, es. Papà" aria-label="Nome della sestina"><button id="ssav">Salva</button></div><p id="smsg" class="ok" aria-live="polite"></p><div class="res" id="res" aria-live="polite"></div><div id="spesa"></div><div id="near"></div></section>
+
+<style>
+#tabs{margin:14px 0 6px}#tabs button{padding:0;background:var(--bg)}#tabs button[aria-pressed=true],#mode button[aria-pressed=true]{background:var(--ball);color:#241312;border-color:var(--ball)}
+.row{grid-template-columns:minmax(0,1fr) auto}.row .bs{display:flex;flex-wrap:wrap;gap:4px}.row .n{text-align:right;line-height:1.2}.row .n b{font:700 24px/1 "Barlow Condensed",sans-serif}
+#more{margin-top:10px;width:100%;background:var(--bg)}
+</style>
+<section class="band" id="v-classifica" hidden><h2>I più usciti insieme</h2><p class="m">Quanti numeri per combinazione?</p>
+<div class="seg" id="tabs"></div><p id="info"></p><div id="list"></div><button id="more">Mostra altri</button></section>
+<style>
+.pick{display:flex;gap:8px;margin:14px 0}.pick button{width:56px;padding:0;font-size:22px}.pick select{text-align:center;font-size:20px}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}dl div{background:var(--soft);border-radius:8px;padding:10px 12px}dt{font-size:14px;color:var(--mut)}dd{margin:0;font:700 28px/1.1 "Barlow Condensed",sans-serif}dd small{display:block;font:400 14px/1.35 Barlow,sans-serif}
+h3{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:22px 0 8px}.bs{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.pp{display:flex;flex-wrap:wrap;gap:8px}.pp span{background:var(--soft);border-radius:8px;padding:6px 10px;font-weight:600}
+</style>
+<style>
+#map{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:14px 0}#map button{padding:2px 0;min-height:46px;border:0;border-radius:6px;font:700 18px/1 "Barlow Condensed",sans-serif}#map small{display:block;font:500 13px/1.1 Barlow,sans-serif;color:inherit;margin-top:2px}
+.leg{display:flex;gap:10px;align-items:center;font-size:14px}.leg i{flex:1;height:12px;border-radius:6px;background:linear-gradient(90deg,#07301b,#ffd43b)}
+</style>
+<section class="band" id="v-mappa" hidden><h2>Mappa dei 90 numeri</h2><p class="m">Più giallo, più uscite. Tocca un numero per la sua scheda.</p><div id="map"></div><div class="leg" id="leg"></div><p id="minfo"></p></section>
+<section class="band" id="v-ritardi" hidden><h2>Ritardatari</h2><h3>Escono davvero di più?</h3><div id="rtest"></div><h3>Classifica dei ritardi</h3><p class="m">Concorsi senza uscire, a fine periodo.</p><div id="rlist"></div></section>
+<section class="band" id="v-numero" hidden><h2>Scheda numero</h2>
+<div class="pick"><button id="nm" aria-label="Numero precedente">−</button><select id="num" aria-label="Numero"></select><button id="np" aria-label="Numero successivo">+</button></div><div id="nres"></div></section>
+<style>.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}.f label{font-size:14px;color:var(--mut)}.f label:first-child{grid-column:1/-1}.est{border-top:1px solid var(--line);padding:10px 0}.est .bs{margin-top:6px}</style>
+<section class="band" id="v-cerca" hidden><h2>Cerca estrazione</h2><p class="m">Su tutto lo storico, qualunque periodo scelto sopra.</p>
+<div class="f"><label>Data<input type="date" id="qd"></label><label>Numero concorso<input id="qc" inputmode="numeric" maxlength="3" placeholder="es. 87"></label><label>Anno<select id="qy"></select></label></div>
+<button id="qx">Azzera ricerca</button><div id="qres" aria-live="polite"></div></section>
+<style>.bar{display:grid;grid-template-columns:86px minmax(0,1fr) 108px;gap:8px;align-items:center;padding:4px 0;font-size:15px}.bar i{display:block;height:18px;background:var(--ball);border-radius:3px;min-width:2px}.bar span:last-child{text-align:right;line-height:1.2}</style>
+<section class="band" id="v-curiosita" hidden><h2>Curiosità</h2><div id="cres"></div></section>
+<nav id="nav"><button data-v="ultima"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg>Ultima</button><button data-v="sestina"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/></svg>Sestina</button><button data-v="numeri"><svg viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg>Numeri</button><button data-v="cerca"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Cerca</button><button data-v="curiosita"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg>Curiosità</button></nav>
+<footer class="band"><p class="m">Le estrazioni sono casuali: il passato non rende più probabile nessun numero.</p>
+<p class="m" id="src"></p><p class="m">Fonti: <a href="https://superenalottooggi.com/archivio">SuperEnalottoOggi.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0</a>), <a href="https://github.com/luigimassa/superenalotto-archivio">archivio di Luigi Massa</a> (MIT), conferma da <a href="https://www.superenalotto.it/archivio-estrazioni">superenalotto.it</a>. App personale, non ufficiale. Per le vincite vale solo il sito ufficiale.</p>
+<p class="m">Il gioco è vietato ai minori e può causare dipendenza.</p><p class="m">Versione <span id="ver"></span></p><style>footer a{color:inherit}</style></footer>
+<script>
+{
+const VER='1.0.0',KEY='superanalisi-',$=i=>document.getElementById(i),T2='2016-02-02',nf=n=>n.toLocaleString('it-IT',{useGrouping:'always'});
+const LAB={1:'numeri',2:'coppie',3:'terzine',4:'quartine',5:'cinquine','5+1':'cinquine più Jolly',6:'sestine'};
+const S={da:T2,a:'',view:'ultima',nv:'classifica',sys:false,num:47,pair:null,q:{d:'',c:'',y:''},sel:[7,18,25,47,75,82],tab:'3',n:10,open:null,cat:null};let D=[],R=[],cache={},B=[],INFO=null,LAST='2026-12-31';
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),eur=x=>x.toLocaleString('it-IT',{style:'currency',currency:'EUR',useGrouping:'always'});
+const get=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v));return true}catch(e){return false}};
+let MIE=get('sestine',[]),MANO=get('mano',[]);
+const dIt=d=>d.split('-').reverse().join('/');
+const snap=()=>({da:S.da,a:S.a===LAST?'':S.a,view:S.view,nv:S.nv,sys:S.sys,num:S.num,sel:S.sel,tab:S.tab,q:S.q});
+const save=()=>{put('ui',snap())};
+Object.assign(S,get('ui',{}));
+const comb=(a,k)=>{const o=[],f=(s,c)=>{if(c.length===k)return o.push(c);for(let i=s;i<a.length;i++)f(i+1,[...c,a[i]])};f(0,[]);return o};
+const rank=t=>{const key=S.da+S.a+t;if(cache[key])return cache[key];const k=t==='5+1'?5:+t,m=new Map;
+ for(const r of R)for(const c of comb(r.n,k)){const id=c.join(' ')+(t==='5+1'?'+'+r.j:'');const v=m.get(id);v?v.push(r):m.set(id,[r])}
+ return cache[key]=[...m].sort((a,b)=>b[1].length-a[1].length||(a[1].at(-1).d<b[1].at(-1).d?1:-1))};
+const check=()=>{const s=new Set(S.sel),n=s.size,o={6:[],'5+1':[],5:[],4:[],3:[],2:[]},q={6:0,'5+1':0,5:0,4:0,3:0,2:0},w={v:0,no:0,n:0};
+ const add=(c,v,r)=>{if(v>0){o[c].push(r);q[c]+=v;if(r.d>=T2){w.n+=v;if(r.q[c])w.v+=v*r.q[c];else w.no+=v}}};
+ for(const r of R){let h=0;for(const x of r.n)h+=s.has(x);const j=s.has(r.j)&&!r.n.includes(r.j)?1:0,f=C(h,5);
+  add('6',C(h,6),r);add('5+1',f*j,r);add('5',f*(n-h-j),r);for(const k of[4,3])add(k,C(h,k)*C(n-h,6-k),r);if(r.d>=T2)add('2',C(h,2)*C(n-h,4),r)}return{o,q,w}};
+const C=(n,k)=>{if(k>n||k<0)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+const prob=c=>(c==='5+1'?6:c==='5'?6*83:C(6,+c)*C(84,6-c))/C(90,6);
+const rows=(l,mark)=>'<div class="dt">'+l.slice().reverse().slice(0,30).map(r=>`<div>${dIt(r.d)} · n. ${r.c}: ${r.n.map(x=>mark(x)?`<u>${x}</u>`:x).join(' ')} · Jolly ${mark(r.j)==='j'?`<u>${r.j}</u>`:r.j}</div>`).join('')+(l.length>30?`<div>Le 30 più recenti su ${nf(l.length)}</div>`:'')+'</div>';
+function sest(){const s=new Set(S.sel),z=S.sel.length,mn=S.sys?7:6;[...$('grid').children].forEach((b,i)=>b.setAttribute('aria-pressed',s.has(i+1)));
+ [...$('mode').children].forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m==='1')===S.sys));
+ $('cnt').textContent=S.sys?z+' scelti, max 10':z+' su 6';$('hint').textContent=S.sys?'Tocca da 7 a 10 numeri.':'Tocca 6 numeri.';$('near').innerHTML=$('spesa').innerHTML='';$('sbox').style.display=z<mn?'none':'flex';
+ if(z<mn){const k=mn-z;$('res').innerHTML=`<p class="m">${k===1?'Manca':'Mancano'} ${S.sys?'almeno ':''}${k} ${k===1?'numero':'numeri'}.</p>`;return}
+ const {o,q,w}=check(),n2=R.filter(r=>r.d>=T2).length,K=C(z,6),mk=x=>s.has(x);
+ $('res').innerHTML=(S.sys?`<p><b style="font-size:24px">${K} sestine</b><br>${K} € a concorso, a 1 € l'una</p>`:'')+['6','5+1','5','4','3','2'].map(c=>{const N=c==='2'?n2:R.length,e=N*K*prob(c),v=q[c],g=o[c].length;if(!N)return `<button data-c="2" class="z"><b>2</b><span>Non pagava ancora: premio dal 02/02/2016</span><small></small></button>`;
+  return `<button data-c="${c}" class="${v>e?'up':v?'':'z'}" aria-expanded="${S.cat===c}"><b>${c}</b><span>${S.sys?`${nf(v)} ${v===1?'sestina':'sestine'}<br><small>in ${nf(g)} ${g===1?'concorso':'concorsi'} su ${nf(N)}</small>`:`${v===1?'1 volta':nf(v)+' volte'} su ${nf(N)} concorsi`}${c==='2'&&S.da<T2?'<br><small>solo dal 02/02/2016</small>':''}</span><small class="n">${v>e?'sopra la media':'media'}<br>${e<.01?(v>e?'(quasi mai)':'quasi mai'):(v>e?'di ':'')+e.toLocaleString('it-IT',{maximumFractionDigits:e<1?2:1})}</small></button>`+(S.cat===c&&g?rows(o[c],x=>mk(x)&&(c==='5+1'?'j':1)):'')}).join('')
+  +`<p class="m">Giallo: uscito più della media. Media: quante volte capita, per puro caso, a ${S.sys?'un sistema qualsiasi con '+z+' numeri':'una sestina qualsiasi'}. Tocca una riga per vedere le date.</p>`+(S.sys?'<p class="m">Un sistema vince più spesso solo perché gioca più sestine: ogni euro ha le stesse probabilità.</p>':'');
+ if(n2){const sp=n2*K,pr=w.no<w.n||!w.n;
+  $('spesa').innerHTML=`<h3>Se l'avessi giocata sempre</h3><dl><div><dt>Speso</dt><dd>${eur(sp)}<small>${nf(n2)} concorsi, ${eur(K)} l'uno</small></dd></div><div><dt>Vinto</dt><dd>${pr?eur(w.v):'da aggiornare'}<small>${pr?(w.no?`mancano i premi di ${nf(w.no)} vincite`:'premi lordi di quei concorsi'):'i premi arrivano col primo aggiornamento automatico'}</small></dd></div></dl>`+(pr?`<p><b>${w.v>=sp?'Guadagno':'Perdita'}: ${eur(Math.abs(w.v-sp))}</b>${w.no?', dato parziale':''}</p>`:'')+`<p class="m">Conta dal 02/02/2016, quando una sestina costa 1 €. Escluse le vincite immediate.</p>`}
+ const l=R.map(r=>{const h=r.n.filter(mk).length;return[h,h===5&&mk(r.j)?1:0,r]}).sort((a,b)=>b[0]-a[0]||b[1]-a[1]||(a[2].d<b[2].d?1:-1)).slice(0,5);
+ $('near').innerHTML='<h3>Le volte più vicine al 6</h3>'+l.map(([h,j,r])=>`<div class="est"><b>${h}${j?'+1':''} ${h===1?'numero':'numeri'} su 6</b> · ${dIt(r.d)}, n. ${r.c}<div class="bs">${r.n.map(x=>`<i class="b${mk(x)?'':' off'}" style="font-style:normal">${x}</i>`).join('')}<span>Jolly ${r.j}</span></div></div>`).join('')}
+function top(){[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tab));
+ const l=rank(S.tab),mx=l[0][1].length,q=l.filter(x=>x[1].length===mx).length,L=LAB[S.tab];
+ $('info').textContent=mx===1?`Nessuna ripetizione: ${L} mai uscite due volte in ${nf(R.length)} concorsi. Sotto, le più recenti.`:q===1?`Record: ${mx} volte su ${nf(R.length)} concorsi.`:`Record: ${mx} volte, a pari merito ${q} ${L}.`;
+ $('list').innerHTML=l.slice(0,S.n).map(([k,v])=>{const [a,j]=k.split('+'),n=a.split(' ').map(Number);
+  return `<button class="row" data-k="${k}" aria-expanded="${S.open===k}"><span class="bs">${n.map(x=>`<i class="b" style="font-style:normal">${x}</i>`).join('')}${j?`<span style="align-self:center">Jolly ${j}</span>`:''}</span><span class="n"><b>${v.length}</b> ${v.length===1?'volta':'volte'}<br><small>su ${nf(R.length)}</small></span></button>`+(S.open===k?rows(v,x=>n.includes(x)&&(j?'j':1)||(j&&x==j&&'j')):'')}).join('');
+ $('more').hidden=S.n>=Math.min(l.length,100)}
+
+const ball=x=>`<i class="b" style="font-style:normal">${x}</i>`,d1=(x,m=1)=>x.toLocaleString('it-IT',{maximumFractionDigits:m});
+const pairs=()=>{const k=S.da+S.a+'P';if(cache[k])return cache[k];const m=Array.from({length:91},()=>Array(91).fill(0));for(const r of R)for(const x of r.n)for(const y of r.n)m[x][y]++;return cache[k]=m};
+function numero(){const n=S.num;$('num').value=n;const P=pairs(),t=P[n][n],N=R.length,ix=[];R.forEach((r,i)=>r.n.includes(n)&&ix.push(i));
+ const last=ix.at(-1),rit=t?N-1-last:N;let mx=ix.length?ix[0]:N;ix.forEach((v,i)=>{if(i)mx=Math.max(mx,v-ix[i-1]-1)});mx=Math.max(mx,rit);
+ const o=[];for(let i=1;i<=90;i++)if(i!==n)o.push([i,P[n][i]]);const hi=[...o].sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,8),lo=[...o].sort((a,b)=>a[1]-b[1]||a[0]-b[0]),nev=lo.filter(x=>!x[1]),lw=lo.filter(x=>x[1]).slice(0,8);
+ const row=([i,v])=>`<button class="row" data-i="${i}" aria-expanded="${S.pair===i}"><span class="bs">${ball(n)}${ball(i)}</span><span class="n"><b>${v}</b> ${v===1?'volta':'volte'}<br><small>su ${nf(N)}</small></span></button>`+(S.pair===i?rows(R.filter(r=>r.n.includes(n)&&r.n.includes(i)),x=>x===n||x===i):'');
+ const zero=[];for(let i=1;i<90;i++)for(let j=i+1;j<=90;j++)if(!P[i][j])zero.push(i+'-'+j);
+ $('nres').innerHTML=`<dl><div><dt>Uscito</dt><dd>${nf(t)} ${t===1?'volta':'volte'}<small>su ${nf(N)}, media ${d1(N/15)}</small></dd></div><div><dt>Ultima uscita</dt><dd>${t?dIt(R[last].d):'mai'}<small>nel periodo scelto</small></dd></div><div><dt>Ritardo</dt><dd>${nf(rit)}<small>concorsi senza uscire, a fine periodo</small></dd></div><div><dt>Ritardo più lungo</dt><dd>${nf(mx)}<small>concorsi di fila</small></dd></div></dl>`
+ +`<h3>Mai uscito insieme a</h3>`+(nev.length?`<div class="bs">${nev.map(x=>ball(x[0])).join('')}</div>`:`<p>Nessuno: almeno una volta con tutti gli altri 89.</p>`)
+ +`<h3>Esce meno spesso con</h3>`+lw.map(row).join('')+`<h3>Esce più spesso con</h3>`+hi.map(row).join('')
+ +`<h3>Tutte le coppie mai uscite insieme</h3>`+(zero.length?`<p>${nf(zero.length)} su 4.005 possibili, in ${nf(N)} concorsi.</p>`+(zero.length<=60?`<div class="pp" style="margin-top:8px">${zero.map(z=>`<span>${z}</span>`).join('')}</div>`:'<p class="m">Troppe da elencare: allarga il periodo.</p>'):`<p>Nessuna in ${nf(N)} concorsi: tutte le 4.005 coppie sono uscite.</p>`)
+ +`<p class="m" style="margin-top:14px">Media di una coppia per puro caso: ${d1(N*15/4005)} volte. Tocca una riga per le date.</p>`}
+const est=r=>`<div class="est"><b>${dIt(r.d)}</b> · concorso n. ${r.c}<div class="bs">${r.n.map(ball).join('')}<span>Jolly ${r.j}${r.s?`, SuperStar ${r.s}`:''}</span></div></div>`;
+function cerca(){const {d,c,y}=S.q;$('qd').value=d;if($('qc').value!==c)$('qc').value=c;$('qy').value=y;let h='';
+ if(d){const x=D.find(r=>r.d===d);if(x)h=est(x);else{const p=D.filter(r=>r.d<d).at(-1),q=D.find(r=>r.d>d);h=`<p>Nessuna estrazione in archivio il ${dIt(d)}.</p>`+(p?'<h3>Precedente</h3>'+est(p):'')+(q?'<h3>Successiva</h3>'+est(q):'')}}
+ else if(c||y){const l=D.filter(r=>(!c||r.c===+c)&&(!y||r.d.startsWith(y))).reverse();h=l.length?`<p>${nf(l.length)} ${l.length===1?'estrazione':'estrazioni'}</p>`+l.map(est).join(''):'<p>Nessuna estrazione trovata.</p>'}
+ else h='<h3>Ultime 5</h3>'+D.slice(-5).reverse().map(est).join('');$('qres').innerHTML=h}
+function curio(){const N=R.length,T=C(90,6),pc=x=>d1(100*x)+'%',sm=R.map(r=>r.n.reduce((a,b)=>a+b)),mi=sm.reduce((a,v,i)=>v<sm[a]?i:a,0),ma=sm.reduce((a,v,i)=>v>sm[a]?i:a,0);
+ const bin=Array(6).fill(0),nm=['fino a 150','151-200','201-250','251-300','301-350','oltre 350'];sm.forEach(v=>bin[v<=150?0:v>350?5:Math.ceil((v-150)/50)]++);
+ const ev=Array(7).fill(0),run=[0,0,0,0,0,0,0];let best=null;for(const r of R){ev[r.n.filter(x=>x%2===0).length]++;let l=1,m=1;for(let i=1;i<6;i++){l=r.n[i]===r.n[i-1]+1?l+1:1;m=Math.max(m,l)}run[m]++;if(!best||m>=best[0])best=[m,r]}
+ const bars=(a,lab,th)=>{const M=Math.max(...a);return a.map((v,i)=>`<div class="bar"><span>${lab[i]}</span><i style="width:${100*v/M}%"></i><span>${nf(v)}<br><small>${pc(v/N)}${th?', caso '+pc(th[i]):''}</small></span></div>`).join('')};
+ const con=N-run[1];
+ $('cres').innerHTML=`<h3>Somma dei 6 numeri</h3><dl><div><dt>Media</dt><dd>${d1(sm.reduce((a,b)=>a+b)/N)}<small>per puro caso: 273</small></dd></div><div><dt>Più bassa e più alta</dt><dd>${sm[mi]} e ${sm[ma]}<small>${dIt(R[mi].d)} e ${dIt(R[ma].d)}</small></dd></div></dl>`+bars(bin,nm)
+ +`<h3>Pari e dispari</h3>`+bars(ev,ev.map((_,i)=>`${i} pari, ${6-i} disp.`),ev.map((_,k)=>C(45,k)*C(45,6-k)/T))
+ +`<h3>Numeri consecutivi</h3><p>Almeno due di fila (es. 24 e 25): ${nf(con)} volte su ${nf(N)}, ${pc(con/N)}. Per puro caso: ${pc(1-C(85,6)/T)}.</p>`+(best[0]>1?`<p>Serie più lunga: ${best[0]} di fila.</p>`+est(best[1]):'')}
+function mappa(){const P=pairs(),N=R.length,v=Array.from({length:90},(_,i)=>P[i+1][i+1]),mi=Math.min(...v),ma=Math.max(...v),sd=Math.sqrt(N/15*14/15),lo=Math.max(0,Math.ceil(N/15-2*sd)),hi=Math.floor(N/15+2*sd),out=v.filter(x=>x<lo||x>hi).length;
+ $('map').innerHTML=v.map((x,i)=>{const t=ma>mi?(x-mi)/(ma-mi):0,m=(a,b)=>Math.round(a+(b-a)*t);return `<button data-n="${i+1}" style="background:rgb(${m(7,255)},${m(48,212)},${m(27,59)});color:${t>.45?'#241312':'#fff'}">${i+1}<small>${x}</small></button>`}).join('');
+ $('leg').innerHTML=`<span>${nf(mi)} volte</span><i></i><span>${nf(ma)} volte</span>`;
+ $('minfo').textContent=`Media ${d1(N/15)} volte su ${nf(N)} concorsi. Oscillazione normale per puro caso: da ${nf(lo)} a ${nf(hi)}, vale per circa 95 numeri su 100. Fuori da qui: ${out} su 90.`}
+function ritardi(){const last=Array(91).fill(-1),fr=Array(91).fill(0),nums=Array.from({length:90},(_,i)=>i+1);let n=0,hr=0,hf=0,e=0;
+ D.forEach((r,i)=>{if(r.d>S.a)return;if(i>=100&&r.d>=S.da){n++;const a=new Set([...nums].sort((x,y)=>last[x]-last[y]||x-y).slice(0,10)),f=new Set([...nums].sort((x,y)=>fr[y]-fr[x]||x-y).slice(0,10));for(const x of r.n){hr+=a.has(x);hf+=f.has(x)}}
+  for(const x of r.n){last[x]=i;fr[x]++}e=i});
+ const at=n*6/9,sd=Math.sqrt(n*6/9*8/9*84/89),M=Math.max(hr,hf,at,1),ok=x=>Math.abs(x-at)<=2*sd,bar=(l,v)=>`<div class="bar"><span>${l}</span><i style="width:${100*v/M}%"></i><span>${d1(v,0)}</span></div>`;
+ $('rtest').innerHTML=n<50?'<p>Periodo troppo corto per la prova: scegline uno più lungo.</p>':`<p>Prima di ognuno dei ${nf(n)} concorsi ho preso i 10 numeri più in ritardo e contato quanti uscivano. Stessa prova con i 10 più frequenti fino a quel momento.</p><div style="margin-top:10px">${bar('In ritardo',hr)}${bar('Frequenti',hf)}${bar('Puro caso',at)}</div><p>${ok(hr)?'No: i ritardatari escono quanto gli altri, la differenza è normale per puro caso.':hr>at?'In questo periodo un po\' di più del normale: può capitare per caso, non vale come previsione.':'No: in questo periodo sono usciti perfino meno del normale.'} ${ok(hf)?'Anche i frequenti restano nella norma.':'I frequenti, in questo periodo, sono fuori dalla norma: può capitare per caso, non vale come previsione.'}</p><p class="m">Differenza normale: fino a ${d1(2*sd,0)} in più o in meno.</p>`;
+ const l=nums.map(x=>[x,e-last[x]]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]);
+ $('rlist').innerHTML=l.slice(0,20).map(([x,v])=>`<button class="row" data-n="${x}"><span class="bs">${ball(x)}<small>ultima ${last[x]<0?'mai':dIt(D[last[x]].d)}</small></span><span class="n"><b>${v}</b> concorsi</span></button>`).join('')+'<p class="m">I primi 20. Tocca un numero per la sua scheda.</p>'}
+const punti=(m,r)=>{const s=new Set(m.n),h=r.n.filter(x=>s.has(x)).length,n=m.n.length,j=s.has(r.j)?1:0,f=C(h,5),p={6:C(h,6),'5+1':f*j,5:f*(n-h-j),4:C(h,4)*C(n-h,2),3:C(h,3)*C(n-h,3),2:r.d>=T2?C(h,2)*C(n-h,4):0};
+ let v=0,no=0;for(const k in p)if(p[k]){if(r.q[k])v+=p[k]*r.q[k];else no+=p[k]}return{h,j:h===5&&j,p,v,no,win:Object.values(p).some(x=>x>0)}};
+let uix=null,del=null;
+function ultima(){if(uix===null||uix>=D.length)uix=D.length-1;const r=D[uix],fine=uix===D.length-1;
+ $('uh').textContent=fine?'Ultima estrazione':'Estrazione';$('uprev').disabled=uix===0;$('unext').disabled=fine;
+ $('ures').innerHTML=`<div class="big"><b>${dIt(r.d)}</b> · concorso n. ${r.c}<div class="bs">${r.n.map(ball).join('')}</div><div class="x"><span>Jolly ${r.j}</span>${r.s?`<span>SuperStar ${r.s}</span>`:''}</div>${r.w==='d'?'<p class="m">Da confermare col sito ufficiale.</p>':r.w==='m'?'<p class="m">Inserita a mano da te.</p>':''}</div>`;
+ $('mie').innerHTML=MIE.length?MIE.map((m,i)=>{const x=punti(m,r),K=C(m.n.length,6),s=new Set(m.n);
+  const e=K===1?(x.h+(x.j?'+1':'')+(x.h===1?' punto':' punti')):Object.entries(x.p).filter(y=>y[1]).sort((a,b)=>parseFloat(b[0])-parseFloat(a[0])||(a[0]==='5+1'?-1:1)).map(([k,v])=>`${nf(v)} × ${k}`).join(', ')||`${x.h} su 6, niente premi`;
+  return `<div class="mia${x.win?' win':''}"><div class="t"><span>${esc(m.nome)}</span><span>${e}</span></div><div class="bs">${m.n.map(y=>`<i class="b${r.n.includes(y)?'':' off'}" style="font-style:normal">${y}</i>`).join('')}</div>${x.win?`<p>${x.v?`Premio ${eur(x.v)} lordi${x.no?', in parte da aggiornare':''}`:'Premio non ancora disponibile'}</p>`:''}<div class="act"><button data-ap="${i}">Analizza</button><button data-el="${i}">${del===i?'Tocca ancora per eliminare':'Elimina'}</button></div></div>`}).join(''):'<p>Nessuna salvata. Vai in Sestina, scegli i numeri e premi Salva.</p>';
+ dati()}
+const WEB=/\.github\.io$/.test(location.hostname);let cerco=false,rete=null;
+function dati(){const u=D.at(-1);let t=`${nf(D.length)} concorsi, fino al ${dIt(u.d)}.`;
+ if(INFO?.controllo)t+=` Ultimo controllo automatico: ${new Date(INFO.controllo).toLocaleString('it-IT',{dateStyle:'short',timeStyle:'short'})}.`;else if(WEB)t+=' Aggiornamento automatico non ancora partito.';
+ if(!WEB)t+=' Questa copia non si aggiorna da sola: lo fa quella su GitHub.';if(cerco)t+=' Cerco dati nuovi…';else if(rete)t+=' '+rete;
+ $('dstat').textContent=t;$('agg').hidden=!WEB;$('agg').disabled=cerco;
+ const av=[...(INFO?.avvisi||[])];if(INFO?.controllo&&Date.now()-new Date(INFO.controllo)>3*864e5)av.push('Nessun controllo automatico da più di 3 giorni: guarda la scheda Actions su GitHub.');
+ $('davv').innerHTML=av.map(x=>`<p class="avv">${esc(x)}</p>`).join('')}
+const V={ultima,mappa,ritardi,sestina:()=>sest(),classifica:()=>top(),numero,cerca,curiosita:curio};
+function show(){if(!V[S.view])S.view='ultima';$('pbox').hidden=S.view==='ultima'||S.view==='cerca';$('sub').hidden=$('pbox').hidden;for(const k in V)$('v-'+k).hidden=k!==S.view;const G=['classifica','mappa','ritardi','numero'],g=G.includes(S.view);if(g)S.nv=S.view;$('gr').hidden=!g;for(const b of $('nav').children)b.setAttribute('aria-pressed',b.dataset.v===(g?'numeri':S.view));for(const b of $('gr').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===S.view);V[S.view]();save()}
+function all(){R=D.filter(r=>r.d>=S.da&&r.d<=S.a);[...$('per').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.da&&S.a===LAST));
+ $('da').value=S.da;$('a').value=S.a;$('sub').textContent=`${nf(R.length)} concorsi, dal ${dIt(R[0].d)} al ${dIt(R.at(-1).d)}`;show()}
+$('grid').innerHTML=Array.from({length:90},(_,i)=>`<button aria-pressed="false">${i+1}</button>`).join('');
+$('tabs').innerHTML=['1','2','3','4','5','5+1','6'].map(t=>`<button data-t="${t}">${t}</button>`).join('');
+const ch=()=>{S.cat=null;$('smsg').textContent='';sest();save()};
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b||!D.length)return;const n=+b.textContent,i=S.sel.indexOf(n);if(i>=0)S.sel.splice(i,1);else if(S.sel.length<(S.sys?10:6))S.sel.push(n);else{$('cnt').textContent=`Già ${S.sys?10:6}: togline uno`;return}ch()};
+$('mode').onclick=e=>{const b=e.target.closest('button');if(b&&D.length){S.sys=b.dataset.m==='1';if(!S.sys)S.sel=S.sel.slice(0,6);ch()}};
+for(const i of['map','rlist'])$(i).onclick=e=>{const b=e.target.closest('[data-n]');if(b){S.num=+b.dataset.n;S.pair=null;S.view='numero';show();scrollTo(0,0)}};
+$('rnd').onclick=()=>{const k=S.sys?Math.max(7,S.sel.length):6;S.sel=[];while(S.sel.length<k){const n=1+Math.floor(Math.random()*90);if(!S.sel.includes(n))S.sel.push(n)}ch()};
+$('clr').onclick=()=>{S.sel=[];ch()};
+$('res').onclick=e=>{const b=e.target.closest('[data-c]');if(b){S.cat=S.cat===b.dataset.c?null:b.dataset.c;sest()}};
+$('per').onclick=e=>{const b=e.target.closest('button');if(b&&D.length){S.da=b.dataset.p;S.a=LAST;S.open=S.cat=S.pair=null;S.n=10;all()}};
+const yr=w=>()=>{S.da=$('da').value;S.a=$('a').value;if(S.da>S.a){if(w)S.a=S.da.slice(0,4)+'-12-31';else S.da=S.a.slice(0,4)}S.open=S.cat=S.pair=null;S.n=10;all()};$('da').onchange=yr(1);$('a').onchange=yr(0);
+$('nav').onclick=$('gr').onclick=e=>{const b=e.target.closest('button');if(b&&D.length){S.view=b.dataset.v==='numeri'?S.nv:b.dataset.v;show();scrollTo(0,0)}};
+$('num').innerHTML=Array.from({length:90},(_,i)=>`<option>${i+1}</option>`).join('');const setN=n=>{if(D.length){S.num=(n+89)%90+1;S.pair=null;numero();save()}};$('num').onchange=()=>setN(+$('num').value);$('nm').onclick=()=>setN(S.num-1);$('np').onclick=()=>setN(S.num+1);
+$('nres').onclick=e=>{const b=e.target.closest('.row');if(b){S.pair=S.pair===+b.dataset.i?null:+b.dataset.i;numero()}};
+const fq=o=>{if(D.length){S.q={d:'',c:'',y:'',...o};cerca();save()}};$('qd').onchange=()=>fq({d:$('qd').value});$('qc').oninput=()=>fq({c:$('qc').value.replace(/\D/g,''),y:$('qy').value});$('qy').onchange=()=>fq({c:$('qc').value,y:$('qy').value});$('qx').onclick=()=>fq({});
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&D.length){S.tab=b.dataset.t;S.open=null;S.n=10;top();save()}};
+$('list').onclick=e=>{const b=e.target.closest('.row');if(b){S.open=S.open===b.dataset.k?null:b.dataset.k;top()}};
+$('more').onclick=()=>{S.n+=20;top()};
+$('uprev').onclick=()=>{if(uix>0){uix--;del=null;ultima()}};$('unext').onclick=()=>{if(uix<D.length-1){uix++;del=null;ultima()}};
+$('mie').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ap){const m=MIE[+b.dataset.ap];S.sel=[...m.n];S.sys=m.n.length>6;S.cat=null;S.view='sestina';show();scrollTo(0,0)}
+ else{const i=+b.dataset.el;if(del===i){MIE.splice(i,1);put('sestine',MIE);del=null}else del=i;ultima()}};
+$('ssav').onclick=()=>{const n=[...S.sel].sort((a,b)=>a-b),k=n.join(' ');if(n.length<(S.sys?7:6))return;const g=MIE.find(m=>m.n.join(' ')===k);let t;
+ if(g)t=`Già salvata come "${g.nome}".`;else{MIE.push({nome:$('snome').value.trim()||(S.sys?'Sistema ':'Sestina ')+(MIE.length+1),n});t=put('sestine',MIE)?'Salvata: la trovi in Ultima.':'Salvata solo finché non chiudi: memoria del telefono non disponibile.';$('snome').value=''}$('smsg').textContent=t};
+$('mok').onclick=()=>{const d=$('md').value,n=($('mn').value.match(/\d+/g)||[]).map(Number).sort((a,b)=>a-b),j=+$('mj').value,g=new Date(),og=`${g.getFullYear()}-${String(g.getMonth()+1).padStart(2,'0')}-${String(g.getDate()).padStart(2,'0')}`,u=D.at(-1);
+ const er=!d?'Manca la data.':d>og?'La data è nel futuro.':d<=u.d?`Data già coperta: ultima estrazione ${dIt(u.d)}.`:n.length!==6||new Set(n).size!==6||n[0]<1||n[5]>90?'Servono 6 numeri diversi da 1 a 90.':!(j>=1&&j<=90)?'Il Jolly va da 1 a 90.':n.includes(j)?'Il Jolly non può essere uno dei 6 numeri.':'';
+ if(er){$('mmsg').textContent=er;return}MANO.push({d,n,j});put('mano',MANO);unisci();$('mn').value=$('mj').value=$('md').value='';$('mmsg').textContent='Aggiunta.'};
+$('bcp').onclick=()=>{$('bk').value=JSON.stringify({app:'superanalisi',v:1,sestine:MIE,mano:MANO});$('bk').select();const no=()=>$('bmsg').textContent='Codice pronto: copialo dal riquadro.';try{navigator.clipboard.writeText($('bk').value).then(()=>$('bmsg').textContent='Codice copiato.',no)}catch(e){no()}};
+const okN=(n,a,b)=>Array.isArray(n)&&n.length>=a&&n.length<=b&&new Set(n).size===n.length&&n.every(x=>Number.isInteger(x)&&x>0&&x<91);
+$('bin').onclick=()=>{try{const o=JSON.parse($('bk').value);if(o.app!=='superanalisi')throw 0;let k=0;for(const m of o.sestine||[])if(okN(m.n,6,10)&&!MIE.some(x=>x.n.join(' ')===m.n.join(' '))){MIE.push({nome:String(m.nome||'Sestina').slice(0,24),n:[...m.n].sort((a,b)=>a-b)});k++}
+ for(const m of o.mano||[])if(/^\d{4}-\d\d-\d\d$/.test(m.d)&&okN(m.n,6,6)&&okN([m.j],1,1)&&!MANO.some(x=>x.d===m.d))MANO.push({d:m.d,n:m.n,j:m.j});put('sestine',MIE);put('mano',MANO);unisci();$('bmsg').textContent=`Ripristinate ${k} sestine nuove.`}catch(e){$('bmsg').textContent='Codice non valido: incollalo intero.'}};
+const leggi=t=>{const l=t.trim().split(/\r?\n/),h=l.shift().split(','),ix=k=>h.indexOf(k);if(ix('jolly')<0||l.length<4000)throw Error('dati incompleti');
+ return l.map(x=>{const v=x.split(','),q={};for(const[k,c]of[['6','q6'],['5+1','q51'],['5','q5'],['4','q4'],['3','q3'],['2','q2']]){const y=+v[ix(c)];if(y>0)q[k]=y}const o={d:v[0],c:+v[1],n:v.slice(2,8).map(Number),j:+v[8],s:+v[9]||0,q,w:v[ix('stato')]||''};if(!/^\d{4}-\d\d-\d\d$/.test(o.d)||!okN(o.n,6,6)||!okN([o.j],1,1))throw Error('riga non valida');return o})};
+const peso=b=>b.length*1e6+b.reduce((a,r)=>a+Object.keys(r.q).length+(r.s?1:0)+(r.w?0:1),0);
+function unisci(){D=[...B];const n0=MANO.length;MANO=MANO.filter(m=>m.d>B.at(-1).d).sort((a,b)=>a.d<b.d?-1:1);if(MANO.length!==n0)put('mano',MANO);
+ for(const m of MANO){const u=D.at(-1);D.push({d:m.d,c:u.d.slice(0,4)===m.d.slice(0,4)?u.c+1:1,n:m.n,j:m.j,s:0,q:{},w:'m'})}
+ cache={};uix=null;const ys=[...new Set(D.map(r=>r.d.slice(0,4)))].reverse(),old=LAST;LAST=ys[0]+'-12-31';if(!S.a||S.a===old&&S.a!==LAST)S.a=LAST;
+ $('da').innerHTML=ys.map(y=>`<option value="${y}">${y}</option>`+(y==='2016'?`<option value="${T2}">2016 (2 feb)</option>`:'')).join('');$('a').innerHTML=ys.map(y=>`<option value="${y}-12-31">${y}</option>`).join('');$('qy').innerHTML='<option value="">Tutti</option>'+ys.map(y=>`<option>${y}</option>`).join('');
+ $('src').textContent=`${nf(D.length)} concorsi, dal ${dIt(D[0].d)} al ${dIt(D.at(-1).d)}.`;all()}
+const carica=async u=>{const r=await fetch(u);if(!r.ok)throw Error(r.status);return r.text()};
+async function aggiorna(){if(!WEB||cerco)return;cerco=true;dati();const base=`https://raw.githubusercontent.com/${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}/HEAD/`;
+ try{const[t,i]=await Promise.all([carica(base+'dati.csv'),carica(base+'stato.json')]),b=leggi(t);INFO=JSON.parse(i);put('stato',INFO);const n=b.length-B.length;if(peso(b)>peso(B)){B=b;put('dati',t);rete=n>0?(n===1?'Aggiunto 1 concorso.':`Aggiunti ${n} concorsi.`):'Dati aggiornati.';cerco=false;unisci()}else rete='Sei già aggiornato.'}
+ catch(e){rete=navigator.onLine===false?'Senza rete: uso gli ultimi dati salvati.':'Dati online non raggiungibili: uso gli ultimi salvati.'}cerco=false;dati()}
+$('agg').onclick=aggiorna;$('ver').textContent=VER;
+(async()=>{const c=[];try{c.push(leggi(await carica('dati.csv')))}catch(e){}try{const t=get('dati',null);if(t)c.push(leggi(t))}catch(e){}
+ INFO=get('stato',null);if(!c.length){$('sub').textContent='Dati non caricati: riapri con internet.';return}B=c.sort((a,b)=>peso(b)-peso(a))[0];
+ const go=d=>{if(d?.sel)Object.assign(S,d);unisci();aggiorna()};window.claude?.hot?.snapshot(snap);window.claude?.hot?.ready?window.claude.hot.ready(go):go(window.claude?.hot?.data)})();
+if(WEB&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script></body></html>
