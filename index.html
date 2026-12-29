@@ -46,6 +46,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}#gr
 <h3>Dati</h3><p id="dstat"></p><div id="davv"></div><button id="agg" style="margin:10px 0 16px">Aggiorna app</button><p id="vmsg" class="m" aria-live="polite"></p>
 </section>
 <style>
+#live{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:1;background:var(--red);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-top:12px;line-height:1.35}#live b{font:700 22px/1.1 "Barlow Condensed",sans-serif}#live div{display:flex;justify-content:space-between;gap:10px;align-items:baseline}#live div+div{font-size:14px;color:var(--mut);margin-top:2px}
 #grid{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;margin:14px 0}
 #grid button{padding:0;min-height:40px;font:600 18px "Barlow Condensed",sans-serif;border-color:var(--line);border-radius:6px}
 #grid button[aria-pressed=true]{background:var(--ball);color:#241312;border-color:var(--ball);border-radius:50%}
@@ -57,15 +58,15 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))!important}#gr
 <section class="band" id="v-sestina"><h2>I miei numeri</h2><div class="seg" id="mode" style="margin:14px 0 6px"><button data-m="0">Sestina</button><button data-m="1">Sistema 7-10</button></div><p class="m" id="hint">Tocca 6 numeri. Aperta con una sestina d'esempio.</p>
 <div id="grid"></div>
 <div class="act"><span id="cnt"></span><button id="rnd">A caso</button><button id="clr">Cancella</button></div>
-<div class="res" id="res" aria-live="polite"></div><div id="spesa"></div><div id="near"></div></section>
+<div id="live" aria-live="polite"></div><div class="res" id="res"></div><div id="spesa"></div><div id="near"></div></section>
 
 <style>
-#tabs{margin:14px 0 6px}#tabs button{padding:0;background:var(--bg)}#tabs button[aria-pressed=true],#mode button[aria-pressed=true]{background:var(--ball);color:#241312;border-color:var(--ball)}
+#tabs{margin:14px 0 6px}#tabs button{padding:0;background:var(--bg)}#tabs button[aria-pressed=true],#mode button[aria-pressed=true],#cm button[aria-pressed=true]{background:var(--ball);color:#241312;border-color:var(--ball)}
 .row{grid-template-columns:minmax(0,1fr) auto}.row .bs{display:flex;flex-wrap:wrap;gap:4px}.row .n{text-align:right;line-height:1.2}.row .n b{font:700 24px/1 "Barlow Condensed",sans-serif}
 #more{margin-top:10px;width:100%;background:var(--bg)}
 </style>
-<section class="band" id="v-classifica" hidden><h2>I più usciti insieme</h2><p class="m">Quanti numeri per combinazione?</p>
-<div class="seg" id="tabs"></div><p id="info"></p><div id="list"></div><button id="more">Mostra altri</button></section>
+<section class="band" id="v-classifica" hidden><div class="seg" id="cm" style="margin-bottom:22px"><button data-m="0">Più uscite</button><button data-m="1">Sfortunate</button></div><div id="sfor" hidden><h2>Le sestine più sfortunate</h2><p class="m">Quelle che avrebbero reso meno, giocate a ogni concorso.</p><div id="sres" aria-live="polite"></div></div><div id="piu"><h2>I più usciti insieme</h2><p class="m">Quanti numeri per combinazione?</p>
+<div class="seg" id="tabs"></div><p id="info"></p><div id="list"></div><button id="more">Mostra altri</button></div></section>
 <style>
 .pick{display:flex;gap:8px;margin:14px 0}.pick button{width:56px;padding:0;font-size:22px}.pick select{text-align:center;font-size:20px}
 dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 8px}dl div{background:var(--soft);border-radius:8px;padding:10px 12px}dt{font-size:14px;color:var(--mut)}dd{margin:0;font:700 28px/1.1 "Barlow Condensed",sans-serif}dd small{display:block;font:400 14px/1.35 Barlow,sans-serif}
@@ -91,38 +92,71 @@ h3{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:22px 0 8px}.bs{display
 <p class="m">Il gioco è vietato ai minori e può causare dipendenza.</p><p class="m">Versione <span id="ver"></span></p><style>footer a{color:inherit}</style></footer>
 <script>
 {
-const VER='1.0.2',KEY='superanalisi-',$=i=>document.getElementById(i),T2='2016-02-02',nf=n=>n.toLocaleString('it-IT',{useGrouping:'always'});
+const VER='1.0.5',KEY='superanalisi-',$=i=>document.getElementById(i),T2='2016-02-02',nf=n=>n.toLocaleString('it-IT',{useGrouping:'always'});
 const LAB={1:'numeri',2:'coppie',3:'terzine',4:'quartine',5:'cinquine','5+1':'cinquine più Jolly',6:'sestine'};
-const S={da:T2,a:'',view:'ultima',nv:'classifica',sys:false,num:47,pair:null,q:{d:'',c:'',y:''},sel:[7,18,25,47,75,82],tab:'3',n:10,open:null,cat:null};let D=[],R=[],cache={},B=[],INFO=null,LAST='2026-12-31';
+const S={da:T2,a:'',view:'ultima',nv:'classifica',sf:false,sys:false,num:47,pair:null,q:{d:'',c:'',y:''},sel:[7,18,25,47,75,82],tab:'3',n:10,open:null,cat:null};let D=[],R=[],cache={},B=[],INFO=null,LAST='2026-12-31';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),eur=x=>x.toLocaleString('it-IT',{style:'currency',currency:'EUR',useGrouping:'always'});
 const get=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v==null?d:JSON.parse(v)}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v));return true}catch(e){return false}};
 const dIt=d=>d.split('-').reverse().join('/');
-const snap=()=>({da:S.da,a:S.a===LAST?'':S.a,view:S.view,nv:S.nv,sys:S.sys,num:S.num,sel:S.sel,tab:S.tab,q:S.q});
+const snap=()=>({da:S.da,a:S.a===LAST?'':S.a,view:S.view,nv:S.nv,sf:S.sf,sys:S.sys,num:S.num,sel:S.sel,tab:S.tab,q:S.q});
 const save=()=>{put('ui',snap())};
 Object.assign(S,get('ui',{}));
 const comb=(a,k)=>{const o=[],f=(s,c)=>{if(c.length===k)return o.push(c);for(let i=s;i<a.length;i++)f(i+1,[...c,a[i]])};f(0,[]);return o};
 const rank=t=>{const key=S.da+S.a+t;if(cache[key])return cache[key];const k=t==='5+1'?5:+t,m=new Map;
  for(const r of R)for(const c of comb(r.n,k)){const id=c.join(' ')+(t==='5+1'?'+'+r.j:'');const v=m.get(id);v?v.push(r):m.set(id,[r])}
  return cache[key]=[...m].sort((a,b)=>b[1].length-a[1].length||(a[1].at(-1).d<b[1].at(-1).d?1:-1))};
-const check=()=>{const s=new Set(S.sel),n=s.size,o={6:[],'5+1':[],5:[],4:[],3:[],2:[]},q={6:0,'5+1':0,5:0,4:0,3:0,2:0},w={v:0,no:0,n:0};
- const add=(c,v,r)=>{if(v>0){o[c].push(r);q[c]+=v;if(r.d>=T2){w.n+=v;if(r.q[c])w.v+=v*r.q[c];else w.no+=v}}};
+const check=()=>{const s=new Set(S.sel),n=s.size,o={6:[],'5+1':[],5:[],4:[],3:[],2:[]},q={6:0,'5+1':0,5:0,4:0,3:0,2:0},w={v:0,no:0,n:0,c:{}};
+ const add=(c,v,r)=>{if(v>0){o[c].push(r);q[c]+=v;if(r.d>=T2){w.n+=v;if(r.q[c]){w.v+=v*r.q[c];w.c[c]=(w.c[c]||0)+v*r.q[c]}else w.no+=v}}};
  for(const r of R){let h=0;for(const x of r.n)h+=s.has(x);const j=s.has(r.j)&&!r.n.includes(r.j)?1:0,f=C(h,5);
   add('6',C(h,6),r);add('5+1',f*j,r);add('5',f*(n-h-j),r);for(const k of[4,3])add(k,C(h,k)*C(n-h,6-k),r);if(r.d>=T2)add('2',C(h,2)*C(n-h,4),r)}return{o,q,w}};
 const C=(n,k)=>{if(k>n||k<0)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
 const prob=c=>(c==='5+1'?6:c==='5'?6*83:C(6,+c)*C(84,6-c))/C(90,6);
 const rows=(l,mark)=>'<div class="dt">'+l.slice().reverse().slice(0,30).map(r=>`<div>${dIt(r.d)} · n. ${r.c}: ${r.n.map(x=>mark(x)?`<u>${x}</u>`:x).join(' ')} · Jolly ${mark(r.j)==='j'?`<u>${r.j}</u>`:r.j}</div>`).join('')+(l.length>30?`<div>Le 30 più recenti su ${nf(l.length)}</div>`:'')+'</div>';
+const pre=x=>x?`<br><small>premi ${eur(x)}${S.da<T2?' dal 2016':''}</small>`:'';
+const barra=(a,b,c)=>{$('live').innerHTML=`<div><span>${a}</span><b>${b}</b></div><div><span>${c}</span></div>`};
+function parziale(s,z){const n2=R.filter(r=>r.d>=T2).length;if(!z){barra('Nessun numero scelto','','Tocca il primo: i conti partono subito.');$('res').innerHTML='';return}
+ const o={},w={},dopo=S.da<T2&&n2?' dal 2016':'';let tot=0,no=0,una=0;for(let k=2;k<=Math.min(z,6);k++){o[k]=[];w[k]=0}
+ for(const r of R){let h=0;for(const x of r.n)h+=s.has(x);if(z===1)una+=h;if(h<2||h===2&&r.d<T2)continue;o[h].push(r);if(r.d>=T2){if(r.q[h]){w[h]+=r.q[h];tot+=r.q[h]}else no++}}
+ const ks=Object.keys(o).sort((a,b)=>b-a),mn=S.sys?7:6,man=mn-z;
+ if(z===1){barra(`Il ${[...s][0]} è uscito`,`${nf(una)} volte`,'Un numero solo non vince. Aggiungine un altro.');$('res').innerHTML='';return}
+ barra('Vinto almeno'+dopo,n2?eur(tot):'—',(n2?'':'Premi solo dal 2016 · ')+ks.map(k=>`${k} giusti: ${nf(o[k].length)}`).join(' · '));
+ $('res').innerHTML=ks.map(k=>{const N=k==='2'?n2:R.length,e=N*C(z,+k)*C(90-z,6-k)/C(90,6),v=o[k].length;if(!N)return '';
+  return `<button data-c="${k}" class="${v>e?'up':v?'':'z'}" aria-expanded="${S.cat===k}"><b>${k}</b><span>${v===1?'1 volta':nf(v)+' volte'} su ${nf(N)} concorsi${pre(w[k])}</span><small class="n">${v>e?'sopra la media':'media'}<br>${e<.01?(v>e?'(quasi mai)':'quasi mai'):(v>e?'di ':'')+e.toLocaleString('it-IT',{maximumFractionDigits:e<1?2:1})}</small></button>`+(S.cat===k&&v?rows(o[k],x=>s.has(x)):'')}).join('')
+  +`<p class="m">Conto provvisorio: qualunque ${S.sys?'sistema':'sestina'} con questi ${z} numeri avrebbe vinto almeno questo${no?`, più ${no} premi non disponibili`:''}. ${man===1?'Manca':'Mancano'} ${S.sys?'almeno ':''}${man} ${man===1?'numero':'numeri'} per la spesa e il risultato completo.</p>`}
 function sest(){const s=new Set(S.sel),z=S.sel.length,mn=S.sys?7:6;[...$('grid').children].forEach((b,i)=>b.setAttribute('aria-pressed',s.has(i+1)));
  [...$('mode').children].forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m==='1')===S.sys));
  $('cnt').textContent=S.sys?z+' scelti, max 10':z+' su 6';$('hint').textContent=S.sys?'Tocca da 7 a 10 numeri.':'Tocca 6 numeri.';$('near').innerHTML=$('spesa').innerHTML='';
- if(z<mn){const k=mn-z;$('res').innerHTML=`<p class="m">${k===1?'Manca':'Mancano'} ${S.sys?'almeno ':''}${k} ${k===1?'numero':'numeri'}.</p>`;return}
+ if(z<mn){parziale(s,z);return}
  const {o,q,w}=check(),n2=R.filter(r=>r.d>=T2).length,K=C(z,6),mk=x=>s.has(x);
  $('res').innerHTML=(S.sys?`<p><b style="font-size:24px">${K} sestine</b><br>${K} € a concorso, a 1 € l'una</p>`:'')+['6','5+1','5','4','3','2'].map(c=>{const N=c==='2'?n2:R.length,e=N*K*prob(c),v=q[c],g=o[c].length;if(!N)return `<button data-c="2" class="z"><b>2</b><span>Non pagava ancora: premio dal 02/02/2016</span><small></small></button>`;
-  return `<button data-c="${c}" class="${v>e?'up':v?'':'z'}" aria-expanded="${S.cat===c}"><b>${c}</b><span>${S.sys?`${nf(v)} ${v===1?'sestina':'sestine'}<br><small>in ${nf(g)} ${g===1?'concorso':'concorsi'} su ${nf(N)}</small>`:`${v===1?'1 volta':nf(v)+' volte'} su ${nf(N)} concorsi`}${c==='2'&&S.da<T2?'<br><small>solo dal 02/02/2016</small>':''}</span><small class="n">${v>e?'sopra la media':'media'}<br>${e<.01?(v>e?'(quasi mai)':'quasi mai'):(v>e?'di ':'')+e.toLocaleString('it-IT',{maximumFractionDigits:e<1?2:1})}</small></button>`+(S.cat===c&&g?rows(o[c],x=>mk(x)&&(c==='5+1'?'j':1)):'')}).join('')
+  return `<button data-c="${c}" class="${v>e?'up':v?'':'z'}" aria-expanded="${S.cat===c}"><b>${c}</b><span>${S.sys?`${nf(v)} ${v===1?'sestina':'sestine'}<br><small>in ${nf(g)} ${g===1?'concorso':'concorsi'} su ${nf(N)}</small>`:`${v===1?'1 volta':nf(v)+' volte'} su ${nf(N)} concorsi`}${pre(w.c[c])}${c==='2'&&S.da<T2?'<br><small>solo dal 02/02/2016</small>':''}</span><small class="n">${v>e?'sopra la media':'media'}<br>${e<.01?(v>e?'(quasi mai)':'quasi mai'):(v>e?'di ':'')+e.toLocaleString('it-IT',{maximumFractionDigits:e<1?2:1})}</small></button>`+(S.cat===c&&g?rows(o[c],x=>mk(x)&&(c==='5+1'?'j':1)):'')}).join('')
   +`<p class="m">Giallo: uscito più della media. Media: quante volte capita, per puro caso, a ${S.sys?'un sistema qualsiasi con '+z+' numeri':'una sestina qualsiasi'}. Tocca una riga per vedere le date.</p>`+(S.sys?'<p class="m">Un sistema vince più spesso solo perché gioca più sestine: ogni euro ha le stesse probabilità.</p>':'');
+ const tut=['6','5+1','5','4','3','2'].filter(c=>q[c]).map(c=>`${c}: ${nf(q[c])}`).join(' · ')||'Nessuna vincita';barra('Vinto'+(S.da<T2&&n2?' dal 2016':''),n2?eur(w.v):'—',(n2?`Speso ${eur(n2*K)} · `:'Premi solo dal 2016 · ')+tut);
  if(n2){const sp=n2*K,pr=w.no<w.n||!w.n;
   $('spesa').innerHTML=`<h3>Se l'avessi giocata sempre</h3><dl><div><dt>Speso</dt><dd>${eur(sp)}<small>${nf(n2)} concorsi, ${eur(K)} l'uno</small></dd></div><div><dt>Vinto</dt><dd>${pr?eur(w.v):'da aggiornare'}<small>${pr?(w.no?`mancano i premi di ${nf(w.no)} vincite`:'premi lordi di quei concorsi'):'i premi arrivano col primo aggiornamento automatico'}</small></dd></div></dl>`+(pr?`<p><b>${w.v>=sp?'Guadagno':'Perdita'}: ${eur(Math.abs(w.v-sp))}</b>${w.no?', dato parziale':''}</p>`:'')+`<p class="m">Conta dal 02/02/2016, quando una sestina costa 1 €. Escluse le vincite immediate.</p>`}
  const l=R.map(r=>{const h=r.n.filter(mk).length;return[h,h===5&&mk(r.j)?1:0,r]}).sort((a,b)=>b[0]-a[0]||b[1]-a[1]||(a[2].d<b[2].d?1:-1)).slice(0,5);
  $('near').innerHTML='<h3>Le volte più vicine al 6</h3>'+l.map(([h,j,r])=>`<div class="est"><b>${h}${j?'+1':''} ${h===1?'numero':'numeri'} su 6</b> · ${dIt(r.d)}, n. ${r.c}<div class="bs">${r.n.map(x=>`<i class="b${mk(x)?'':' off'}" style="font-style:normal">${x}</i>`).join('')}<span>Jolly ${r.j}</span></div></div>`).join('')}
+// Sestine con meno premi, esatto: scarta solo i rami che non possono entrare in classifica.
+function peggiori(E,K){// E=[[n6],[q0..q6]]: le K sestine con meno premi. Esatto: scarta solo rami che non possono battere la classifica.
+ const N=E.length,on=Array.from({length:91},()=>[]),Q=new Float64Array(N*9),V=new Float64Array(N*7),nn=new Uint8Array(N*6),h=new Uint8Array(N);
+ E.forEach(([n,q],r)=>{n.forEach((x,j)=>{nn[r*6+j]=x;on[x].push(r)});const c=q.slice();for(let i=1;i<6;i++)for(let a=0;a<i;a++)for(let b=i+1;b<7;b++)c[i]=Math.min(c[i],q[a]+(q[b]-q[a])*(i-a)/(b-a));for(let i=0;i<7;i++){V[r*7+i]=q[i];Q[r*9+i]=c[i]}Q[r*9+7]=2*c[6]-c[5];Q[r*9+8]=3*c[6]-2*c[5]});
+ const M=Array.from({length:7},()=>new Float64Array(91)),s=[],top=[];let lim=Infinity;
+ const vero=()=>{let v=0;const k=new Set(s);for(let r=0;r<N;r++){let c=0;for(let j=0;j<6;j++)if(k.has(nn[r*6+j]))c++;v+=V[r*7+c]}return v};
+ const add=(k,t)=>{const a=M[k],m=M[k+1];m.set(a);for(const r of on[t]){const H=h[r]++,o=r*9+H,d=Q[o+2]-2*Q[o+1]+Q[o];if(d)for(let j=r*6,e=j+6;j<e;j++)m[nn[j]]+=d}},rem=t=>{for(const r of on[t])h[r]--};
+ // i numeri ancora disponibili sono in cand; bound = costo + i minori costi aggiunti
+ const go=(k,cand,v)=>{const m=M[k],ne=6-k,l=cand.map(x=>[m[x],x]).sort((a,b)=>a[0]-b[0]);
+  if(ne===1){for(const [c,x] of l){if(v+c>=lim)break;s[5]=x;const w=vero();if(w<lim){let i=top.length;while(i&&top[i-1][0]>w)i--;top.splice(i,0,[w,[...s].sort((a,b)=>a-b)]);if(top.length>K)top.pop();if(top.length===K)lim=top[K-1][0]}}return}
+  for(let i=0;i+ne<=l.length;i++){let b=v;for(let j=0;j<ne;j++)b+=l[i+j][0];if(b>=lim)return;const x=l[i][1];s[k]=x;add(k,x);go(k+1,l.slice(i+1).map(y=>y[1]),v+l[i][0]);rem(x);s.length=k}};
+ go(0,Array.from({length:90},(_,i)=>i+1),0);return top}
+function sfortunate(){const k='sf'+S.da+S.a,T=R.filter(r=>r.d>=T2),X=T.filter(r=>r.q[2]&&r.q[3]&&r.q[4]),N=X.length;
+ if(!N){$('sres').innerHTML='<p>Nessun premio da confrontare: scegli un periodo dal 2016 in poi.</p>';return}
+ const vedi=l=>{const md=X.reduce((a,r)=>a+r.q[2]*prob('2')+r.q[3]*prob('3')+r.q[4]*prob('4')+(r.q[5]||0)*prob('5'),0),z=l.every(x=>x[0]<.005);
+  $('sres').innerHTML=`<p>Confronto esatto su tutte le 622.614.630 sestine, in ${nf(N)} concorsi dal ${dIt(X[0].d)} al ${dIt(X.at(-1).d)}.</p><dl style="margin-top:12px"><div><dt>Spesa</dt><dd>${eur(N)}<small>uguale per tutte</small></dd></div><div><dt>Vincita media</dt><dd>${eur(md)}<small>di una sestina, esclusi 5+1 e 6</small></dd></div></dl>`
+  +(z?'<p>In questo periodo molte sestine non hanno vinto nulla: eccone 10.</p>':'')+l.map(([v,n])=>`<button class="row" data-s="${n.join(' ')}"><span class="bs">${n.map(ball).join('')}</span><span class="n"><b>${eur(v)}</b><br><small>vinti</small></span></button>`).join('')
+  +`<p class="m">Tocca una sestina per analizzarla. Premi lordi, senza vincite immediate.${T.length>N?` Esclusi ${T.length-N} concorsi ancora senza premi.`:''}</p>`};
+ if(cache[k]){vedi(cache[k]);return}$('sres').innerHTML='<p>Confronto tutte le sestine…</p>';
+ setTimeout(()=>{if(k!=='sf'+S.da+S.a)return;cache[k]=peggiori(X.map(r=>[r.n,[0,0,r.q[2],r.q[3],r.q[4],r.q[5]||5e4,r.q[6]||1e6]]),10);vedi(cache[k])},30)}
+function classi(){$('sfor').hidden=!S.sf;$('piu').hidden=S.sf;for(const b of $('cm').children)b.setAttribute('aria-pressed',(b.dataset.m==='1')===S.sf);S.sf?sfortunate():top()}
 function top(){[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===S.tab));
  const l=rank(S.tab),mx=l[0][1].length,q=l.filter(x=>x[1].length===mx).length,L=LAB[S.tab];
  $('info').textContent=mx===1?`Nessuna ripetizione: ${L} mai uscite due volte in ${nf(R.length)} concorsi. Sotto, le più recenti.`:q===1?`Record: ${mx} volte su ${nf(R.length)} concorsi.`:`Record: ${mx} volte, a pari merito ${q} ${L}.`;
@@ -178,7 +212,7 @@ function dati(){const u=D.at(-1);let t=`${nf(D.length)} concorsi, fino al ${dIt(
  $('dstat').textContent=t;$('agg').hidden=!WEB;$('agg').disabled=cerco;
  const av=[...(INFO?.avvisi||[])];if(INFO?.controllo&&Date.now()-new Date(INFO.controllo)>3*864e5)av.push('Nessun controllo automatico da più di 3 giorni: guarda la scheda Actions su GitHub.');
  $('davv').innerHTML=av.map(x=>`<p class="avv">${esc(x)}</p>`).join('')}
-const V={ultima,mappa,ritardi,sestina:()=>sest(),classifica:()=>top(),numero,cerca,curiosita:curio};
+const V={ultima,mappa,ritardi,sestina:()=>sest(),classifica:classi,numero,cerca,curiosita:curio};
 function show(){if(!V[S.view])S.view='ultima';$('pbox').hidden=S.view==='ultima'||S.view==='cerca';$('sub').hidden=$('pbox').hidden;for(const k in V)$('v-'+k).hidden=k!==S.view;const G=['classifica','mappa','ritardi','numero'],g=G.includes(S.view);if(g)S.nv=S.view;$('gr').hidden=!g;for(const b of $('nav').children)b.setAttribute('aria-pressed',b.dataset.v===(g?'numeri':S.view));for(const b of $('gr').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===S.view);V[S.view]();save()}
 function all(){R=D.filter(r=>r.d>=S.da&&r.d<=S.a);[...$('per').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.da&&S.a===LAST));
  $('da').value=S.da;$('a').value=S.a;$('sub').textContent=`${nf(R.length)} concorsi, dal ${dIt(R[0].d)} al ${dIt(R.at(-1).d)}`;show()}
@@ -199,6 +233,8 @@ $('nres').onclick=e=>{const b=e.target.closest('.row');if(b){S.pair=S.pair===+b.
 const fq=o=>{if(D.length){S.q={d:'',c:'',y:'',...o};cerca();save()}};$('qd').onchange=()=>fq({d:$('qd').value});$('qc').oninput=()=>fq({c:$('qc').value.replace(/\D/g,''),y:$('qy').value});$('qy').onchange=()=>fq({c:$('qc').value,y:$('qy').value});$('qx').onclick=()=>fq({});
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b&&D.length){S.tab=b.dataset.t;S.open=null;S.n=10;top();save()}};
 $('list').onclick=e=>{const b=e.target.closest('.row');if(b){S.open=S.open===b.dataset.k?null:b.dataset.k;top()}};
+$('cm').onclick=e=>{const b=e.target.closest('button');if(b&&D.length){S.sf=b.dataset.m==='1';classi();save()}};
+$('sres').onclick=e=>{const b=e.target.closest('[data-s]');if(b){S.sel=b.dataset.s.split(' ').map(Number);S.sys=false;S.cat=null;S.view='sestina';show();scrollTo(0,0)}};
 $('more').onclick=()=>{S.n+=20;top()};
 $('uprev').onclick=()=>{if(uix>0){uix--;ultima()}};$('unext').onclick=()=>{if(uix<D.length-1){uix++;ultima()}};
 const okN=(n,a,b)=>Array.isArray(n)&&n.length>=a&&n.length<=b&&new Set(n).size===n.length&&n.every(x=>Number.isInteger(x)&&x>0&&x<91);
