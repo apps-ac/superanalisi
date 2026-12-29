@@ -1,5 +1,5 @@
 // Superanalisi: prima la rete, senza rete l'ultima copia. Cambiare VER a ogni versione.
-const VER = 'superanalisi-1.0.0';
+const VER = 'superanalisi-1.0.1';
 const FILE = ['./', 'index.html', 'fonts.css', 'dati.csv', 'stato.json', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VER).then(c => c.addAll(FILE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()

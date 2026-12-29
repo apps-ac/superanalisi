@@ -1,6 +1,6 @@
 # Superanalisi
 
-Storico del SuperEnalotto dal 1997: ultima estrazione, sestine salvate, statistiche. App personale, non ufficiale.
+Storico del SuperEnalotto dal 1997: ultima estrazione, statistiche. App personale, non ufficiale.
 
 ## File
 - `index.html`, `fonts.css`, `sw.js`, `manifest.webmanifest`, `icon-*.png`: l'app
