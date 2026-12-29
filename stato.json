@@ -1,1 +1,14 @@
-{"controllo": "", "ultimo": {"data": "2026-12-28", "concorso": 207}, "avvisi": [], "differenze": []}
+{
+ "controllo": "2026-12-29T11:22:39Z",
+ "ultimo": {
+  "data": "2026-12-28",
+  "concorso": 207
+ },
+ "avvisi": [
+  "2 concorsi dello storico diversi da SuperEnalottoOggi."
+ ],
+ "differenze": [
+  "27/12/2004: salvato 4 59 68 72 74 87 Jolly 12, SuperEnalottoOggi 41 59 68 72 74 87 Jolly 12",
+  "18/12/2010: salvato 30 38 52 63 74 89 Jolly 1, SuperEnalottoOggi 30 38 52 63 74 89 Jolly 10"
+ ]
+}
