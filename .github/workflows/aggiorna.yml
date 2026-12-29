@@ -1,0 +1,25 @@
+name: Aggiorna estrazioni
+on:
+  schedule:
+    - cron: '47 20 * * *'
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: aggiorna
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Scarica, controlla e salva
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+          python3 aggiorna.py
+          git config user.name "Superanalisi"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dati.csv stato.json
+          git commit -m "Aggiornamento estrazioni" || exit 0
+          git push
