@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+97QtIqvAv1cHxYXjjIcVj1JVrafLtuer+8o43KIFf8='; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' https://raw.githubusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Superanalisi</title>
 <meta name="claude:search" content="Superanalisi: storico delle estrazioni del SuperEnalotto dal 1997. Mostra ultima estrazione, spesa di una sestina, numeri, ambi, terni, quaterne e cinquine usciti più spesso, con quante volte su quanti concorsi, la scheda di ogni numero con i compagni più e meno frequenti, ricerca, mappa, ritardatari, curiosità, e i punti che una sestina o un sistema avrebbe fatto. Sfondo verde con numeri gialli. Statistiche lotteria, ritardi e frequenze.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -92,7 +93,7 @@ h3{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:22px 0 8px}.bs{display
 <p class="m">Il gioco è vietato ai minori e può causare dipendenza.</p><p class="m">Versione <span id="ver"></span></p><style>footer a{color:inherit}</style></footer>
 <script>
 {
-const VER='1.0.5',KEY='superanalisi-',$=i=>document.getElementById(i),T2='2016-02-02',nf=n=>n.toLocaleString('it-IT',{useGrouping:'always'});
+const VER='1.0.6',KEY='superanalisi-',$=i=>document.getElementById(i),T2='2016-02-02',nf=n=>n.toLocaleString('it-IT',{useGrouping:'always'});
 const LAB={1:'numeri',2:'coppie',3:'terzine',4:'quartine',5:'cinquine','5+1':'cinquine più Jolly',6:'sestine'};
 const S={da:T2,a:'',view:'ultima',nv:'classifica',sf:false,sys:false,num:47,pair:null,q:{d:'',c:'',y:''},sel:[7,18,25,47,75,82],tab:'3',n:10,open:null,cat:null};let D=[],R=[],cache={},B=[],INFO=null,LAST='2026-12-31';
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),eur=x=>x.toLocaleString('it-IT',{style:'currency',currency:'EUR',useGrouping:'always'});

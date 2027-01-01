@@ -19,3 +19,6 @@ Storico del SuperEnalotto dal 1997: ultima estrazione, statistiche. App personal
 - Storico iniziale: github.com/luigimassa/superenalotto-archivio, licenza MIT, Copyright (c) 2026 Luigi Massa (testo in `LICENZA-DATI.txt`)
 - Conferma dei concorsi: superenalotto.it
 - Caratteri Barlow: licenza SIL OFL 1.1
+
+## Siti permessi
+`index.html` ha una Content-Security-Policy: girano solo i suoi script (riconosciuti dall'impronta) e si contattano solo i siti elencati. Dopo ogni modifica agli script dentro `index.html` lanciare `python3 csp.py`, altrimenti l'app resta bianca. I siti permessi sono in `csp.py`.
